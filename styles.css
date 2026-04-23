@@ -1,0 +1,90 @@
+h1 {
+  font-family: "Oswald", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
+
+/* 1. The layout trick */
+.main-wrapper {
+    width: 100%;
+    height: 100vh;
+    margin:auto;
+    font-size: 0; /* Removes the white space gap between inline-blocks */
+}
+
+.sidebar, .content-area {
+    display: inline-block;
+    vertical-align: top; /* Ensures they align at the top */
+    height: 100%;
+    font-size: 16px; /* Reset font size for text inside */
+}
+
+.sidebar {
+    width: 40%;
+    background: url('leaves.jpg') no-repeat center;
+    background-size: cover;
+    position: relative;
+}
+
+.content-area {
+    width: 60%;
+    background-color: #f9fafb;
+}
+
+/* 2. Logo Bar */
+.logo-overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+    margin-top: 150px;
+    padding: 20px;
+    text-align: center;
+    color: white;
+}
+
+/* 3. Form Inputs */
+.form-container {
+    background-color: white;
+    padding: 30px 60px;
+    margin: 40px 0;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+}
+
+.input-field {
+    display: inline-block; /* Makes inputs sit side-by-side */
+    width: 45%; 
+    margin-right: 4%;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #E5E7EB;
+    border-radius: 4px;
+    box-sizing: border-box; /* Crucial so padding doesn't break width */
+}
+
+/* 4. The Intermediate States */
+input:focus {
+    border: 1px solid #2563eb;
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+    outline: none;
+}
+
+/* Password invalid state */
+input[type="password"]:invalid:not(:placeholder-shown) {
+    border: 1px solid #b91c1c;
+}
+
+/* 5. Button */
+.submit-btn {
+    background-color: #596D48;
+    color: white;
+    padding: 12px 40px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-left: 60px;
+    cursor: pointer;
+}
+   
